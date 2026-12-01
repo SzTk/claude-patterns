@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "azure-easy-auth-google",
-      "source": { "source": "github", "repo": "SzTk/azure-easy-auth-google-template" },
+      "source": { "source": "url", "url": "https://github.com/SzTk/azure-easy-auth-google-template.git" },
       "description": "Azure Container Apps に Google アカウントの許可リスト付き4層認証を入れる",
       "category": "auth",
       "tags": ["azure", "google", "fastapi", "nginx"]
