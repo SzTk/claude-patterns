@@ -42,4 +42,5 @@ Claude Code の中で:
 
 1. パターンのリポジトリに `.claude-plugin/plugin.json` と `skills/<name>/SKILL.md` を追加する。
 2. このリポジトリの `marketplace.json` の `plugins` に1件追加する（`version` は書かない。plugin.json 側で管理する）。
+   - `source` は `{ "source": "url", "url": "https://github.com/<owner>/<repo>.git" }` で書く。`{ "source": "github", "repo": ... }` だと Claude Code が SSH で clone しようとし、SSH 鍵や github.com のホスト鍵がない環境（`gh auth login` だけの環境）でインストールに失敗する。
 3. `claude plugin validate .` を通す。
