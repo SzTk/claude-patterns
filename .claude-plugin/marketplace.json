@@ -1,14 +1,39 @@
 {
   "name": "claude-patterns",
-  "description": "SzTk の検証済み設計パターン集。各 plugin は Skill と参照実装を同じリポジトリに持つ。",
-  "owner": { "name": "SzTk" },
+  "description": "SzTk's verified design patterns. Each plugin keeps its skill and reference implementation in the same repository.",
+  "owner": {
+    "name": "SzTk"
+  },
   "plugins": [
     {
       "name": "azure-easy-auth-google",
-      "source": { "source": "url", "url": "https://github.com/SzTk/azure-easy-auth-google-template.git" },
-      "description": "Azure Container Apps に Google アカウントの許可リスト付き4層認証を入れる",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/SzTk/azure-easy-auth-google-template.git"
+      },
+      "description": "4-layer Google-account allowlist auth for Azure Container Apps",
       "category": "auth",
-      "tags": ["azure", "google", "fastapi", "nginx"]
+      "tags": [
+        "azure",
+        "google",
+        "fastapi",
+        "nginx"
+      ]
+    },
+    {
+      "name": "fastapi-pyo3",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/SzTk/fastapi-pyo3-template.git"
+      },
+      "description": "Write CPU-heavy parts of a FastAPI backend in Rust (PyO3 + maturin), built with uv and a two-stage Docker image",
+      "category": "backend",
+      "tags": [
+        "fastapi",
+        "rust",
+        "pyo3",
+        "docker"
+      ]
     }
   ]
 }

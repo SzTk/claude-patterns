@@ -1,23 +1,25 @@
 # claude-patterns
 
-Claude Code 用の、自分で検証した設計パターンの目録（plugin marketplace）。
+A Claude Code plugin marketplace of design patterns I have verified myself.
 
-このリポジトリには一覧（`.claude-plugin/marketplace.json`）しかない。各パターンの Skill と参照実装は、それぞれのリポジトリにある。
+This repository only holds the catalog (`.claude-plugin/marketplace.json`). Each pattern's skill and reference implementation live in their own repository.
 
-| plugin | 内容 | リポジトリ |
+| plugin | What it does | Repository |
 |---|---|---|
-| `azure-easy-auth-google` | Azure Container Apps に Google アカウントの許可リスト付き4層認証を入れる | [SzTk/azure-easy-auth-google-template](https://github.com/SzTk/azure-easy-auth-google-template) |
+| `azure-easy-auth-google` | 4-layer Google-account allowlist auth for Azure Container Apps | [SzTk/azure-easy-auth-google-template](https://github.com/SzTk/azure-easy-auth-google-template) |
+| `fastapi-pyo3` | Write CPU-heavy parts of a FastAPI backend in Rust (PyO3 + maturin), built with uv and a two-stage Docker image | [SzTk/fastapi-pyo3-template](https://github.com/SzTk/fastapi-pyo3-template) |
 
-## インストール
+## Install
 
-Claude Code の中で:
+In Claude Code:
 
 ```
 /plugin marketplace add SzTk/claude-patterns
 /plugin install azure-easy-auth-google@claude-patterns
+/plugin install fastapi-pyo3@claude-patterns
 ```
 
-`~/.claude/settings.json` に書いておけば、新しい環境でも自動で入る:
+Or put this in `~/.claude/settings.json` so new environments get them automatically:
 
 ```json
 {
@@ -28,19 +30,24 @@ Claude Code の中で:
     }
   },
   "enabledPlugins": {
-    "azure-easy-auth-google@claude-patterns": true
+    "azure-easy-auth-google@claude-patterns": true,
+    "fastapi-pyo3@claude-patterns": true
   }
 }
 ```
 
-## 更新
+## Updating
 
-- 各パターンのリポジトリで `.claude-plugin/plugin.json` の `version` を上げて push する。
-- 各環境では `/plugin marketplace update claude-patterns`（`autoUpdate: true` なら自動）。
+- In the pattern's repository, bump `version` in `.claude-plugin/plugin.json` and push.
+- In each environment, run `/plugin marketplace update claude-patterns` (automatic with `autoUpdate: true`).
 
-## パターンを追加する
+## Adding a pattern
 
-1. パターンのリポジトリに `.claude-plugin/plugin.json` と `skills/<name>/SKILL.md` を追加する。
-2. このリポジトリの `marketplace.json` の `plugins` に1件追加する（`version` は書かない。plugin.json 側で管理する）。
-   - `source` は `{ "source": "url", "url": "https://github.com/<owner>/<repo>.git" }` で書く。`{ "source": "github", "repo": ... }` だと Claude Code が SSH で clone しようとし、SSH 鍵や github.com のホスト鍵がない環境（`gh auth login` だけの環境）でインストールに失敗する。
-3. `claude plugin validate .` を通す。
+1. In the pattern's repository, add `.claude-plugin/plugin.json` and `skills/<name>/SKILL.md`. Write the skill in English; add a few Japanese trigger phrases to its `description`.
+2. Add an entry to `plugins` in this repository's `marketplace.json`. Do not set `version` here; it is managed in plugin.json.
+   - Write `source` as `{ "source": "url", "url": "https://github.com/<owner>/<repo>.git" }`. With `{ "source": "github", "repo": ... }`, Claude Code tries to clone over SSH, which fails on machines without an SSH key or github.com host key (machines that only use `gh auth login`).
+3. Make `claude plugin validate .` pass.
+
+## License
+
+MIT-0
